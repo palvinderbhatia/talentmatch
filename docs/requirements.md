@@ -347,7 +347,7 @@ Candidate→job and job→candidate get separate label definitions. They are com
 
 | Layer | Laptop choice | At production scale | Rationale |
 |---|---|---|---|
-| Language and packaging | Python 3.11, `uv` | same | Fast, reproducible |
+| Language and packaging | Python 3.12, `uv` | same | Fast, reproducible |
 | API | FastAPI, Pydantic v2, Uvicorn | same, behind an API gateway | Typed contracts, async |
 | Main database | PostgreSQL 16 | Postgres with replicas or sharding | Relational source of truth |
 | Vector search | pgvector (HNSW) | Qdrant / Milvus | Fewer moving parts locally |

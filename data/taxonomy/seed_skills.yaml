@@ -1,0 +1,304 @@
+# TalentMatch curated skill taxonomy (source of truth).
+#
+# Rules
+#  - id: snake_case, stable forever (it's a foreign key in every dataset and model).
+#  - aliases: case-insensitive; spelling variants (node.js / nodejs / node js) are generated
+#    automatically, so list only genuinely different spellings.
+#  - strict_aliases: words that are also ordinary English ("Go", "Spring", "REST"). They only
+#    match with exact casing in free text.
+#  - onet_names: O*NET "Workplace Example" names that the automatic cleaner can't map.
+#  - related: skills a recruiter would accept as adjacent (used for soft-match features).
+# Build: `uv run tm-build-taxonomy` merges this with O*NET into skills.json.
+version: "1.0.0"
+skills:
+  # ------------------------------------------------------------------ languages
+  - {id: python, name: Python, category: language, aliases: [python3, python 3], related: [django, flask, fastapi, pandas]}
+  - {id: java, name: Java, category: language, aliases: [core java, java 8, java 11, java 17, j2se], related: [spring_boot, kotlin, scala]}
+  - {id: javascript, name: JavaScript, category: language, aliases: [js, java script, es6, ecmascript, vanilla js], related: [typescript, nodejs, react]}
+  - {id: typescript, name: TypeScript, category: language, aliases: [ts], related: [javascript, angular, react]}
+  - {id: go, name: Go, category: language, aliases: [golang, go lang], strict_aliases: [Go, GO]}
+  - {id: c, name: C, category: language, aliases: [c language, c programming, ansi c, embedded c], strict_aliases: [C], onet_names: [American National Standards Institute ANSI C], related: [cpp]}
+  - {id: cpp, name: C++, category: language, aliases: [cpp, c plus plus, cplusplus, stl], related: [c]}
+  - {id: csharp, name: "C#", category: language, aliases: [c sharp, csharp], related: [dotnet, aspnet]}
+  - {id: kotlin, name: Kotlin, category: language, related: [java, android]}
+  - {id: swift, name: Swift, category: language, related: [ios, swiftui]}
+  - {id: objective_c, name: Objective-C, category: language, aliases: [objc, obj-c], related: [ios]}
+  - {id: rust, name: Rust, category: language, aliases: [rustlang]}
+  - {id: scala, name: Scala, category: language, related: [java, apache_spark]}
+  - {id: ruby, name: Ruby, category: language, related: [rails]}
+  - {id: php, name: PHP, category: language, related: [laravel]}
+  - {id: r, name: R, category: language, aliases: [r programming, r language, rstudio], strict_aliases: [R], related: [statistics]}
+  - {id: perl, name: Perl, category: language}
+  - {id: bash, name: Bash, category: language, aliases: [shell scripting, shell script, bash scripting, unix shell scripting, shell], onet_names: [KornShell, UNIX Shell, DOS shell script], related: [linux]}
+  - {id: powershell, name: PowerShell, category: language, aliases: [power shell]}
+  - {id: sql, name: SQL, category: language, aliases: [structured query language, sql queries, advanced sql], related: [mysql, postgresql]}
+  - {id: plsql, name: PL/SQL, category: language, aliases: [plsql], related: [oracle_db, sql]}
+  - {id: tsql, name: T-SQL, category: language, aliases: [tsql, transact-sql], related: [sql_server, sql]}
+  - {id: dart, name: Dart, category: language, related: [flutter]}
+  - {id: elixir, name: Elixir, category: language}
+  - {id: haskell, name: Haskell, category: language}
+  - {id: matlab, name: MATLAB, category: language}
+  - {id: groovy, name: Groovy, category: language}
+  - {id: solidity, name: Solidity, category: language, related: [blockchain]}
+  - {id: sas, name: SAS, category: analytics, aliases: [sas programming, base sas], strict_aliases: [SAS]}
+
+  # ------------------------------------------------------------------ frontend
+  - {id: html, name: HTML, category: frontend, aliases: [html5, hypertext markup language]}
+  - {id: css, name: CSS, category: frontend, aliases: [css3, cascading style sheets]}
+  - {id: sass, name: Sass, category: frontend, aliases: [scss], related: [css]}
+  - {id: react, name: React, category: frontend, aliases: [reactjs, react.js, react hooks], related: [redux, nextjs, javascript, typescript]}
+  - {id: angular, name: Angular, category: frontend, aliases: [angularjs, angular.js, angular 2+], related: [typescript]}
+  - {id: vuejs, name: Vue.js, category: frontend, aliases: [vue, vuejs, vue 3], related: [nuxtjs]}
+  - {id: nextjs, name: Next.js, category: frontend, aliases: [nextjs], related: [react]}
+  - {id: nuxtjs, name: Nuxt.js, category: frontend, aliases: [nuxt], related: [vuejs]}
+  - {id: svelte, name: Svelte, category: frontend, aliases: [sveltekit]}
+  - {id: redux, name: Redux, category: frontend, aliases: [redux toolkit, rtk], related: [react]}
+  - {id: jquery, name: jQuery, category: frontend}
+  - {id: tailwind_css, name: Tailwind CSS, category: frontend, aliases: [tailwind, tailwindcss], related: [css]}
+  - {id: bootstrap, name: Bootstrap, category: frontend, related: [css]}
+  - {id: material_ui, name: Material UI, category: frontend, aliases: [mui, material-ui], related: [react]}
+  - {id: webpack, name: Webpack, category: frontend}
+  - {id: vite, name: Vite, category: frontend, aliases: [vitejs]}
+  - {id: figma, name: Figma, category: tool}
+
+  # ------------------------------------------------------------------ mobile
+  - {id: android, name: Android, category: mobile, aliases: [android development, android sdk, android studio], related: [kotlin, java, jetpack_compose]}
+  - {id: ios, name: iOS, category: mobile, aliases: [ios development, xcode, uikit], related: [swift, swiftui, objective_c]}
+  - {id: flutter, name: Flutter, category: mobile, related: [dart]}
+  - {id: react_native, name: React Native, category: mobile, aliases: [react-native], related: [react, javascript]}
+  - {id: jetpack_compose, name: Jetpack Compose, category: mobile, related: [android, kotlin]}
+  - {id: swiftui, name: SwiftUI, category: mobile, related: [swift, ios]}
+  - {id: xamarin, name: Xamarin, category: mobile, related: [csharp]}
+
+  # ------------------------------------------------------------------ backend
+  - {id: nodejs, name: Node.js, category: backend, aliases: [nodejs, node js], strict_aliases: [Node], related: [expressjs, nestjs, javascript]}
+  - {id: expressjs, name: Express.js, category: backend, aliases: [expressjs], strict_aliases: [Express], related: [nodejs]}
+  - {id: nestjs, name: NestJS, category: backend, aliases: [nest.js], related: [nodejs, typescript]}
+  - {id: django, name: Django, category: backend, aliases: [django rest framework, drf], related: [python, flask]}
+  - {id: flask, name: Flask, category: backend, related: [python, django]}
+  - {id: fastapi, name: FastAPI, category: backend, aliases: [fast api], related: [python]}
+  - {id: spring_boot, name: Spring Boot, category: backend, aliases: [springboot, spring-boot], related: [java, spring, hibernate, microservices]}
+  - {id: spring, name: Spring Framework, category: backend, aliases: [spring framework, spring mvc, spring security, spring cloud], strict_aliases: [Spring], related: [spring_boot, java]}
+  - {id: hibernate, name: Hibernate, category: backend, aliases: [jpa, spring data jpa], related: [java, spring_boot]}
+  - {id: dotnet, name: .NET, category: backend, aliases: [".net", dotnet, .net core, .net framework, .net 6, dot net], related: [csharp, aspnet]}
+  - {id: aspnet, name: ASP.NET, category: backend, aliases: [asp.net core, asp.net mvc, asp.net web api, asp.net core mvc], related: [dotnet, csharp]}
+  - {id: rails, name: Ruby on Rails, category: backend, aliases: [rails, ror], related: [ruby]}
+  - {id: laravel, name: Laravel, category: backend, related: [php]}
+  - {id: gin, name: Gin, category: backend, aliases: [gin gonic], strict_aliases: [Gin], related: [go]}
+  - {id: rest_api, name: REST APIs, category: backend, aliases: [rest api, restful, restful api, restful apis, restful services, rest services, restful web services], strict_aliases: [REST]}
+  - {id: graphql, name: GraphQL, category: backend, aliases: [apollo graphql]}
+  - {id: grpc, name: gRPC, category: backend, aliases: [protobuf, protocol buffers]}
+  - {id: microservices, name: Microservices, category: backend, aliases: [microservice, microservices architecture, microservice architecture], related: [docker, kubernetes, spring_boot]}
+  - {id: rabbitmq, name: RabbitMQ, category: backend, aliases: [rabbit mq], related: [kafka]}
+  - {id: celery, name: Celery, category: backend, related: [python, redis]}
+  - {id: websockets, name: WebSockets, category: backend, aliases: [websocket, socket.io]}
+
+  # ------------------------------------------------------------------ databases
+  - {id: mysql, name: MySQL, category: database, aliases: [my sql], related: [sql, postgresql, mariadb]}
+  - {id: postgresql, name: PostgreSQL, category: database, aliases: [postgres, postgre sql, psql], related: [sql, mysql]}
+  - {id: oracle_db, name: Oracle Database, category: database, aliases: [oracle database, oracle db, oracle sql, oracle rdbms], strict_aliases: [Oracle], related: [plsql, sql]}
+  - {id: sql_server, name: Microsoft SQL Server, category: database, aliases: [sql server, mssql, ms sql, ms sql server, ms-sql, microsoft sql server], related: [tsql, sql]}
+  - {id: mongodb, name: MongoDB, category: database, aliases: [mongo, mongo db], related: [nosql]}
+  - {id: redis, name: Redis, category: database, aliases: [redis cache, valkey]}
+  - {id: cassandra, name: Apache Cassandra, category: database, aliases: [cassandra, apache cassandra], related: [nosql]}
+  - {id: dynamodb, name: Amazon DynamoDB, category: database, aliases: [dynamodb, dynamo db, aws dynamodb], related: [aws, nosql]}
+  - {id: elasticsearch, name: Elasticsearch, category: database, aliases: [elastic search], related: [elk_stack, opensearch]}
+  - {id: opensearch, name: OpenSearch, category: database, aliases: [open search, amazon opensearch], related: [elasticsearch]}
+  - {id: neo4j, name: Neo4j, category: database, aliases: [cypher, graph database]}
+  - {id: sqlite, name: SQLite, category: database}
+  - {id: mariadb, name: MariaDB, category: database, related: [mysql]}
+  - {id: nosql, name: NoSQL, category: database, aliases: [no sql, nosql databases], related: [mongodb, cassandra, dynamodb]}
+  - {id: hbase, name: HBase, category: database, aliases: [apache hbase], related: [hadoop]}
+  - {id: vector_database, name: Vector Databases, category: database, aliases: [vector database, vector db, pinecone, pgvector, qdrant, milvus, faiss, chromadb, weaviate], related: [rag, llm]}
+  - {id: firebase, name: Firebase, category: cloud, aliases: [firestore, firebase realtime database]}
+
+  # ------------------------------------------------------------------ data warehousing & engineering
+  - {id: snowflake, name: Snowflake, category: data_engineering, aliases: [snowflake data warehouse], related: [dbt, sql]}
+  - {id: bigquery, name: BigQuery, category: data_engineering, aliases: [big query, google bigquery, gcp bigquery], related: [gcp, sql]}
+  - {id: redshift, name: Amazon Redshift, category: data_engineering, aliases: [redshift, aws redshift], related: [aws, sql]}
+  - {id: teradata, name: Teradata, category: data_engineering, aliases: [teradata database, teradata sql], related: [sql]}
+  - {id: clickhouse, name: ClickHouse, category: database, aliases: [click house]}
+  - {id: apache_spark, name: Apache Spark, category: data_engineering, aliases: [spark, spark sql, spark streaming], related: [pyspark, scala, databricks, hadoop]}
+  - {id: pyspark, name: PySpark, category: data_engineering, aliases: [py spark], related: [apache_spark, python]}
+  - {id: hadoop, name: Apache Hadoop, category: data_engineering, aliases: [hadoop, hdfs, mapreduce, map reduce, hadoop ecosystem], related: [hive, apache_spark]}
+  - {id: hive, name: Apache Hive, category: data_engineering, aliases: [hive, hiveql, hive ql], related: [hadoop, sql]}
+  - {id: kafka, name: Apache Kafka, category: data_engineering, aliases: [kafka, kafka streams, confluent kafka, redpanda], related: [apache_spark, flink, rabbitmq]}
+  - {id: airflow, name: Apache Airflow, category: data_engineering, aliases: [airflow, cloud composer, mwaa], related: [python, etl]}
+  - {id: dbt, name: dbt, category: data_engineering, aliases: [data build tool, dbt core, dbt cloud], related: [sql, snowflake, bigquery]}
+  - {id: flink, name: Apache Flink, category: data_engineering, aliases: [flink], related: [kafka]}
+  - {id: apache_beam, name: Apache Beam, category: data_engineering, aliases: [apache beam, google dataflow, dataflow], strict_aliases: [Beam]}
+  - {id: databricks, name: Databricks, category: data_engineering, aliases: [azure databricks, databricks lakehouse], related: [apache_spark, delta_lake]}
+  - {id: delta_lake, name: Delta Lake, category: data_engineering, aliases: [delta tables, apache iceberg, iceberg, apache hudi, lakehouse], related: [databricks]}
+  - {id: etl, name: ETL, category: data_engineering, aliases: [elt, etl pipelines, etl development, data pipelines, data pipeline], related: [airflow, data_warehousing]}
+  - {id: data_warehousing, name: Data Warehousing, category: data_engineering, aliases: [data warehouse, dwh, data warehousing concepts], related: [data_modeling, etl]}
+  - {id: data_modeling, name: Data Modeling, category: data_engineering, aliases: [data modelling, dimensional modeling, dimensional modelling, star schema], related: [data_warehousing, sql]}
+  - {id: trino, name: Trino, category: data_engineering, aliases: [presto, prestodb, amazon athena, athena]}
+  - {id: sqoop, name: Apache Sqoop, category: data_engineering, aliases: [sqoop], related: [hadoop]}
+  - {id: informatica, name: Informatica, category: data_engineering, aliases: [informatica powercenter, informatica iics, iics], related: [etl]}
+  - {id: talend, name: Talend, category: data_engineering, related: [etl]}
+  - {id: ssis, name: SSIS, category: data_engineering, aliases: [sql server integration services], related: [sql_server, etl]}
+  - {id: aws_glue, name: AWS Glue, category: data_engineering, aliases: [aws glue, glue jobs], strict_aliases: [Glue], related: [aws, etl]}
+  - {id: emr, name: Amazon EMR, category: data_engineering, aliases: [aws emr, elastic mapreduce], strict_aliases: [EMR], related: [aws, apache_spark]}
+  - {id: dataproc, name: Google Dataproc, category: data_engineering, aliases: [dataproc, gcp dataproc, cloud dataproc], related: [gcp, apache_spark]}
+  - {id: kinesis, name: Amazon Kinesis, category: data_engineering, aliases: [kinesis, aws kinesis], related: [aws, kafka]}
+  - {id: nifi, name: Apache NiFi, category: data_engineering, aliases: [nifi]}
+  - {id: pandas, name: pandas, category: data_engineering, related: [python, numpy]}
+  - {id: numpy, name: NumPy, category: data_engineering, related: [python, pandas]}
+  - {id: polars, name: Polars, category: data_engineering, related: [pandas]}
+
+  # ------------------------------------------------------------------ ML / AI
+  - {id: machine_learning, name: Machine Learning, category: ml_ai, aliases: [ml, ai/ml, ai ml, ml algorithms, predictive modeling, predictive modelling, supervised learning, unsupervised learning], related: [deep_learning, scikit_learn, statistics]}
+  - {id: deep_learning, name: Deep Learning, category: ml_ai, aliases: [neural networks, cnn, rnn, lstm], related: [pytorch, tensorflow, machine_learning]}
+  - {id: nlp, name: Natural Language Processing, category: ml_ai, aliases: [nlp, text analytics, text mining], related: [spacy, nltk, llm, huggingface]}
+  - {id: computer_vision, name: Computer Vision, category: ml_ai, aliases: [image processing, object detection, image classification], related: [opencv, deep_learning]}
+  - {id: tensorflow, name: TensorFlow, category: ml_ai, aliases: [tensor flow, tf2, tensorflow 2], related: [keras, deep_learning]}
+  - {id: pytorch, name: PyTorch, category: ml_ai, aliases: [py torch], related: [deep_learning]}
+  - {id: keras, name: Keras, category: ml_ai, related: [tensorflow]}
+  - {id: scikit_learn, name: scikit-learn, category: ml_ai, aliases: [sklearn, scikit learn, scikit], related: [machine_learning, python]}
+  - {id: xgboost, name: XGBoost, category: ml_ai, aliases: [catboost, gradient boosting], related: [lightgbm, machine_learning]}
+  - {id: lightgbm, name: LightGBM, category: ml_ai, aliases: [light gbm], related: [xgboost, machine_learning]}
+  - {id: huggingface, name: Hugging Face, category: ml_ai, aliases: [huggingface, hugging face transformers, huggingface transformers], related: [nlp, llm, pytorch]}
+  - {id: llm, name: Large Language Models, category: ml_ai, aliases: [llm, llms, large language model, gpt, fine-tuning llms, llm fine tuning], related: [generative_ai, rag, prompt_engineering]}
+  - {id: generative_ai, name: Generative AI, category: ml_ai, aliases: [genai, gen ai, gen-ai, generative artificial intelligence], related: [llm, rag]}
+  - {id: langchain, name: LangChain, category: ml_ai, aliases: [lang chain, langgraph, llamaindex, llama index], related: [llm, rag]}
+  - {id: rag, name: Retrieval-Augmented Generation, category: ml_ai, aliases: [rag, retrieval augmented generation, rag pipelines], related: [llm, vector_database, langchain]}
+  - {id: prompt_engineering, name: Prompt Engineering, category: ml_ai, aliases: [prompting], related: [llm]}
+  - {id: mlops, name: MLOps, category: ml_ai, aliases: [ml ops, model deployment, ml pipelines, model monitoring], related: [mlflow, kubeflow, docker]}
+  - {id: mlflow, name: MLflow, category: ml_ai, aliases: [ml flow], related: [mlops]}
+  - {id: kubeflow, name: Kubeflow, category: ml_ai, aliases: [kubeflow pipelines], related: [mlops, kubernetes]}
+  - {id: statistics, name: Statistics, category: ml_ai, aliases: [statistical analysis, statistical modeling, statistical modelling, hypothesis testing, probability], related: [r, ab_testing]}
+  - {id: opencv, name: OpenCV, category: ml_ai, aliases: [open cv], related: [computer_vision]}
+  - {id: recommender_systems, name: Recommender Systems, category: ml_ai, aliases: [recommendation systems, recommendation engines, recsys, collaborative filtering, learning to rank], related: [machine_learning]}
+  - {id: time_series, name: Time Series Analysis, category: ml_ai, aliases: [time series, time series forecasting, forecasting, arima, prophet], related: [statistics]}
+  - {id: reinforcement_learning, name: Reinforcement Learning, category: ml_ai, aliases: [rl, deep reinforcement learning]}
+  - {id: feature_engineering, name: Feature Engineering, category: ml_ai, related: [machine_learning]}
+  - {id: ab_testing, name: A/B Testing, category: ml_ai, aliases: [ab testing, a b testing, split testing, experimentation, online experiments], related: [statistics]}
+  - {id: spacy, name: spaCy, category: ml_ai, related: [nlp]}
+  - {id: nltk, name: NLTK, category: ml_ai, related: [nlp]}
+  - {id: sagemaker, name: Amazon SageMaker, category: ml_ai, aliases: [sagemaker, aws sagemaker], onet_names: [Amazon Web Services AWS SageMaker], related: [aws, mlops]}
+  - {id: vertex_ai, name: Vertex AI, category: ml_ai, aliases: [vertexai, google vertex ai], related: [gcp, mlops]}
+  - {id: jupyter, name: Jupyter, category: tool, aliases: [jupyter notebook, jupyter notebooks, jupyterlab, ipython]}
+
+  # ------------------------------------------------------------------ analytics / BI
+  - {id: tableau, name: Tableau, category: analytics, aliases: [tableau desktop], related: [power_bi, data_visualization]}
+  - {id: power_bi, name: Power BI, category: analytics, aliases: [powerbi, ms power bi, dax], related: [tableau, excel]}
+  - {id: excel, name: Microsoft Excel, category: analytics, aliases: [excel, ms excel, microsoft excel, advanced excel, vba, excel vba, pivot tables, vlookup]}
+  - {id: looker, name: Looker, category: analytics, aliases: [looker studio, google data studio, lookml], onet_names: [Google Looker Analytics]}
+  - {id: qlik, name: Qlik, category: analytics, aliases: [qlikview, qlik sense, qliksense], onet_names: [Qlik Tech QlikView]}
+  - {id: matplotlib, name: Matplotlib, category: analytics, related: [python, seaborn]}
+  - {id: seaborn, name: Seaborn, category: analytics, related: [matplotlib]}
+  - {id: plotly, name: Plotly, category: analytics, aliases: [plotly dash]}
+  - {id: data_analysis, name: Data Analysis, category: analytics, aliases: [data analytics, exploratory data analysis, eda, business analytics]}
+  - {id: data_visualization, name: Data Visualization, category: analytics, aliases: [data visualisation, dashboards, dashboarding, data storytelling], related: [tableau, power_bi]}
+  - {id: google_analytics, name: Google Analytics, category: analytics, aliases: [ga4]}
+
+  # ------------------------------------------------------------------ cloud
+  - {id: aws, name: AWS, category: cloud, aliases: [amazon web services, aws cloud], related: [aws_lambda, s3, ec2, azure, gcp]}
+  - {id: azure, name: Microsoft Azure, category: cloud, aliases: [azure, azure cloud, ms azure], related: [aws, gcp]}
+  - {id: gcp, name: Google Cloud Platform, category: cloud, aliases: [gcp, google cloud, google cloud platform], related: [aws, azure, bigquery]}
+  - {id: aws_lambda, name: AWS Lambda, category: cloud, aliases: [aws lambda, lambda functions], strict_aliases: [Lambda], related: [aws, serverless]}
+  - {id: s3, name: Amazon S3, category: cloud, aliases: [s3, aws s3, amazon s3, simple storage service], related: [aws]}
+  - {id: ec2, name: Amazon EC2, category: cloud, aliases: [ec2, aws ec2, elastic compute cloud], related: [aws]}
+  - {id: cloudformation, name: AWS CloudFormation, category: cloud, aliases: [cloudformation, cloud formation, aws cdk], related: [aws, terraform]}
+  - {id: serverless, name: Serverless, category: cloud, aliases: [serverless architecture, serverless framework, azure functions, cloud functions], related: [aws_lambda]}
+
+  # ------------------------------------------------------------------ devops / sre
+  - {id: docker, name: Docker, category: devops, aliases: [docker compose, docker-compose, containerization, containers, dockerfile], related: [kubernetes]}
+  - {id: kubernetes, name: Kubernetes, category: devops, aliases: [k8s, kubectl, eks, aks, gke, amazon eks], related: [docker, helm, openshift]}
+  - {id: helm, name: Helm, category: devops, aliases: [helm charts], related: [kubernetes]}
+  - {id: terraform, name: Terraform, category: devops, aliases: [hashicorp terraform, infrastructure as code, iac, opentofu], related: [ansible, cloudformation]}
+  - {id: ansible, name: Ansible, category: devops, related: [terraform, chef, puppet]}
+  - {id: jenkins, name: Jenkins, category: devops, aliases: [jenkins pipelines, jenkinsfile], onet_names: [Jenkins CI], related: [ci_cd]}
+  - {id: github_actions, name: GitHub Actions, category: devops, aliases: [github action, gh actions], related: [ci_cd, github]}
+  - {id: gitlab_ci, name: GitLab CI, category: devops, aliases: [gitlab ci/cd, gitlab pipelines], related: [ci_cd, gitlab]}
+  - {id: ci_cd, name: CI/CD, category: devops, aliases: [cicd, ci cd, continuous integration, continuous delivery, continuous deployment, ci/cd pipelines], related: [jenkins, github_actions]}
+  - {id: argocd, name: Argo CD, category: devops, aliases: [argocd, argo, gitops], related: [kubernetes]}
+  - {id: prometheus, name: Prometheus, category: devops, aliases: [promql], related: [grafana]}
+  - {id: grafana, name: Grafana, category: devops, related: [prometheus]}
+  - {id: elk_stack, name: ELK Stack, category: devops, aliases: [elk, elk stack, kibana, logstash, efk], related: [elasticsearch]}
+  - {id: splunk, name: Splunk, category: devops, aliases: [splunk enterprise]}
+  - {id: datadog, name: Datadog, category: devops, aliases: [data dog]}
+  - {id: new_relic, name: New Relic, category: devops, aliases: [newrelic]}
+  - {id: nginx, name: Nginx, category: devops, aliases: [nginx server], related: [linux]}
+  - {id: linux, name: Linux, category: os, aliases: [linux administration, ubuntu, centos, rhel, red hat linux, red hat enterprise linux], related: [bash, unix]}
+  - {id: unix, name: Unix, category: os, aliases: [unix/linux], related: [linux]}
+  - {id: git, name: Git, category: tool, aliases: [version control, git version control], related: [github, gitlab]}
+  - {id: github, name: GitHub, category: tool, related: [git]}
+  - {id: gitlab, name: GitLab, category: tool, related: [git]}
+  - {id: bitbucket, name: Bitbucket, category: tool, related: [git]}
+  - {id: maven, name: Maven, category: tool, aliases: [apache maven], related: [java, gradle]}
+  - {id: gradle, name: Gradle, category: tool, related: [java, maven]}
+  - {id: sonarqube, name: SonarQube, category: devops, aliases: [sonar]}
+  - {id: chef, name: Chef, category: devops, aliases: [chef infra], strict_aliases: [Chef], related: [ansible, puppet]}
+  - {id: puppet, name: Puppet, category: devops, related: [ansible]}
+  - {id: istio, name: Istio, category: devops, aliases: [service mesh], related: [kubernetes]}
+  - {id: openshift, name: OpenShift, category: devops, aliases: [red hat openshift], related: [kubernetes]}
+  - {id: sre, name: Site Reliability Engineering, category: devops, aliases: [sre, site reliability, slos, incident management, on-call]}
+  - {id: observability, name: Observability, category: devops, aliases: [monitoring and alerting, opentelemetry, distributed tracing], related: [prometheus, grafana]}
+
+  # ------------------------------------------------------------------ testing / QA
+  - {id: selenium, name: Selenium, category: testing, aliases: [selenium webdriver, webdriver], related: [automation_testing, testng]}
+  - {id: cypress, name: Cypress, category: testing, related: [automation_testing, javascript]}
+  - {id: playwright, name: Playwright, category: testing, related: [automation_testing]}
+  - {id: junit, name: JUnit, category: testing, aliases: [junit5, junit 5], related: [java, mockito]}
+  - {id: testng, name: TestNG, category: testing, related: [selenium, java]}
+  - {id: pytest, name: pytest, category: testing, aliases: [py.test], related: [python]}
+  - {id: jest, name: Jest, category: testing, related: [javascript, react]}
+  - {id: mocha, name: Mocha, category: testing, aliases: [chai, mocha chai]}
+  - {id: mockito, name: Mockito, category: testing, related: [junit]}
+  - {id: appium, name: Appium, category: testing, related: [automation_testing]}
+  - {id: postman, name: Postman, category: testing, aliases: [newman], related: [api_testing]}
+  - {id: jmeter, name: JMeter, category: testing, aliases: [apache jmeter, gatling, locust, k6], related: [performance_testing]}
+  - {id: cucumber, name: Cucumber, category: testing, aliases: [bdd, behavior driven development, behaviour driven development, gherkin]}
+  - {id: rest_assured, name: Rest Assured, category: testing, aliases: [restassured], strict_aliases: [Rest Assured, REST Assured, Rest-Assured, REST-assured], related: [api_testing, java]}
+  - {id: manual_testing, name: Manual Testing, category: testing, aliases: [functional testing, regression testing, test cases, test case design, smoke testing, uat]}
+  - {id: automation_testing, name: Test Automation, category: testing, aliases: [automation testing, test automation framework, automation framework, qa automation], related: [selenium]}
+  - {id: api_testing, name: API Testing, category: testing, related: [postman, rest_assured]}
+  - {id: performance_testing, name: Performance Testing, category: testing, aliases: [load testing, stress testing], related: [jmeter]}
+  - {id: unit_testing, name: Unit Testing, category: testing, aliases: [unit tests], related: [tdd]}
+  - {id: tdd, name: Test-Driven Development, category: practice, aliases: [tdd, test driven development]}
+
+  # ------------------------------------------------------------------ security
+  - {id: penetration_testing, name: Penetration Testing, category: security, aliases: [pentesting, pen testing, pentest, vapt, ethical hacking, red teaming], related: [burp_suite, metasploit, kali_linux]}
+  - {id: vulnerability_assessment, name: Vulnerability Assessment, category: security, aliases: [vulnerability management, vulnerability scanning, nessus, qualys]}
+  - {id: owasp, name: OWASP, category: security, aliases: [owasp top 10, appsec, application security, sast, dast]}
+  - {id: siem, name: SIEM, category: security, aliases: [qradar, arcsight, microsoft sentinel], related: [splunk, soc]}
+  - {id: soc, name: Security Operations, category: security, aliases: [security operations center, soc analyst, incident response, threat hunting], strict_aliases: [SOC], related: [siem]}
+  - {id: network_security, name: Network Security, category: security, aliases: [firewalls, ids/ips, firewall management, palo alto]}
+  - {id: iam, name: Identity and Access Management, category: security, aliases: [iam, identity access management, okta, active directory, sso, saml], related: [oauth]}
+  - {id: oauth, name: OAuth, category: security, aliases: [oauth2, oauth 2.0, openid connect, oidc, jwt]}
+  - {id: burp_suite, name: Burp Suite, category: security, aliases: [burp, burpsuite]}
+  - {id: metasploit, name: Metasploit, category: security, aliases: [nmap]}
+  - {id: kali_linux, name: Kali Linux, category: security, aliases: [kali]}
+  - {id: wireshark, name: Wireshark, category: security, aliases: [tcpdump, packet analysis]}
+  - {id: cryptography, name: Cryptography, category: security, aliases: [encryption, pki, ssl/tls, tls]}
+  - {id: cloud_security, name: Cloud Security, category: security, aliases: [aws security, azure security, cspm]}
+  - {id: security_compliance, name: Security Compliance, category: security, aliases: [iso 27001, soc 2, soc2, pci dss, gdpr compliance, grc]}
+
+  # ------------------------------------------------------------------ CS fundamentals & practices
+  - {id: dsa, name: Data Structures and Algorithms, category: practice, aliases: [dsa, data structures, algorithms, data structures and algorithms, data structures & algorithms, competitive programming, leetcode]}
+  - {id: oop, name: Object-Oriented Programming, category: practice, aliases: [oops, oop concepts, oops concepts, object oriented programming, object oriented design, ood]}
+  - {id: system_design, name: System Design, category: practice, aliases: [hld, lld, high level design, low level design, scalable systems, software architecture], related: [distributed_systems, microservices]}
+  - {id: design_patterns, name: Design Patterns, category: practice, aliases: [solid principles, gang of four], strict_aliases: [SOLID], related: [oop]}
+  - {id: distributed_systems, name: Distributed Systems, category: practice, aliases: [distributed computing], related: [system_design]}
+  - {id: multithreading, name: Multithreading, category: practice, aliases: [concurrency, multi-threading, concurrent programming, parallel programming]}
+  - {id: networking, name: Computer Networking, category: practice, aliases: [computer networks, tcp/ip, networking fundamentals, dns, http]}
+  - {id: agile, name: Agile, category: practice, aliases: [agile methodology, agile methodologies, agile development, sdlc], related: [scrum]}
+  - {id: scrum, name: Scrum, category: practice, aliases: [scrum master, sprint planning], related: [agile, jira]}
+  - {id: kanban, name: Kanban, category: practice, related: [agile]}
+  - {id: jira, name: Jira, category: tool, aliases: [atlassian jira], related: [confluence, agile]}
+  - {id: confluence, name: Confluence, category: tool, aliases: [atlassian confluence], related: [jira]}
+
+  # ------------------------------------------------------------------ product
+  - {id: product_management, name: Product Management, category: practice, aliases: [product manager, product owner, product strategy, product lifecycle], related: [product_roadmap]}
+  - {id: product_roadmap, name: Product Roadmapping, category: practice, aliases: [roadmap planning, roadmapping, prioritization, okrs], related: [product_management]}
+  - {id: stakeholder_management, name: Stakeholder Management, category: practice, aliases: [stakeholder communication, cross-functional collaboration]}
+  - {id: user_research, name: User Research, category: practice, aliases: [ux research, user interviews, usability testing], related: [figma]}
+  - {id: product_analytics, name: Product Analytics, category: analytics, aliases: [mixpanel, amplitude, funnel analysis, cohort analysis], related: [ab_testing, sql]}
+  - {id: prd_writing, name: PRD Writing, category: practice, aliases: [prd, prds, product requirements, requirements gathering, user stories]}
+
+  # ------------------------------------------------------------------ enterprise platforms
+  - {id: sap_abap, name: SAP ABAP, category: backend, aliases: [abap, sap abap, sap hana, s/4hana]}
+  - {id: salesforce, name: Salesforce, category: backend, aliases: [salesforce crm, sfdc, apex, lightning web components, lwc]}
+  - {id: servicenow, name: ServiceNow, category: tool, aliases: [service now, itsm]}
+  - {id: blockchain, name: Blockchain, category: backend, aliases: [web3, ethereum, smart contracts, hyperledger], related: [solidity]}

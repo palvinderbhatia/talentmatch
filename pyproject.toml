@@ -29,6 +29,7 @@ tm-download-so-survey = "talentmatch.sources.stackoverflow:main"
 tm-fit-priors = "talentmatch.datagen.priors:main"
 tm-generate = "talentmatch.datagen.io:main"
 tm-simulate = "talentmatch.datagen.simulator:main"
+tm-resumes = "talentmatch.datagen.resumes:main"
 
 [build-system]
 requires = ["hatchling"]

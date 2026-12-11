@@ -464,3 +464,4 @@ talentmatch/
 | 2026-12-10 | Data strategy approved (see [data-sources.md](data-sources.md)). ESCO deferred |
 | 2026-12-11 | Synthetic generator: survey-fitted priors + explicit assumptions, latent ground truth, per-entity seeds ([ADR 0002](adr/0002-synthetic-data-generator.md)) |
 | 2026-12-11 | Behaviour simulator: hash-bucketed policy arms (80% heuristic, 10% random, 10% popularity), 1/rank position bias, time-ordered recruiter funnel with capacity ([ADR 0003](adr/0003-behaviour-simulator.md)) |
+| 2026-12-11 | Synthetic resume text rendered from observed profiles, with exact skill spans and "learning X" traps as parser gold labels ([ADR 0004](adr/0004-synthetic-resume-text.md)) |

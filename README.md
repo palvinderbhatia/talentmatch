@@ -15,6 +15,7 @@ make taxonomy     # download O*NET 31.0 and rebuild data/taxonomy/skills.json
 make priors       # download the Stack Overflow survey and refit data/priors/market_priors.json
 make synthetic    # generate data/processed/synthetic/small-seed42 (SCALE=tiny|small|laptop)
 make simulate     # simulate 30 days of feed visits and hiring on that dataset (same SCALE)
+make resumes      # render resume text + gold skill spans for that dataset (same SCALE)
 ```
 
 ```python
@@ -37,7 +38,7 @@ m.lookup("Kubernates")  # SkillMatch(skill_id='kubernetes', method='fuzzy', scor
 | `data/taxonomy/` | `seed_skills.yaml` (curated, the source of truth) and `skills.json` (built) |
 | `data/priors/` | `manual.yaml` (market assumptions) and `market_priors.json` (fitted, committed) |
 | `data/raw/` | Downloaded data (git-ignored) |
-| `data/processed/synthetic/` | Generated datasets and simulated logs: `public/`, `pii/`, `oracle/` (git-ignored) |
+| `data/processed/synthetic/` | Generated datasets, simulated logs and resume text: `public/`, `pii/`, `documents/`, `oracle/` (git-ignored) |
 
 ## Status
 

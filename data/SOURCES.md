@@ -6,6 +6,7 @@ with its URL, SHA-256 and download time.
 | Source | Version | License | Used for | Fetch |
 |---|---|---|---|---|
 | O*NET Software Skills + Occupation Data | 31.0 | CC BY 4.0 | Skill taxonomy enrichment (hot / in-demand flags, occupations, extra skills) | `make onet` |
+| [Resume Dataset](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset) (Kaggle, LiveCareer) | 2021 snapshot | Card says CC0; text scraped from LiveCareer, rights unclear | Local, unlabelled parser check (IT category, 120 resumes). Never committed or redistributed | `uvx --from kaggle --with six kaggle datasets download snehaanbhawal/resume-dataset -p data/raw/kaggle/resume-dataset --unzip` |
 | [Stack Overflow Developer Survey](https://survey.stackoverflow.co/2026) (India subset) | 2026 | ODbL 1.0 (cells: DbCL 1.0) | Role mix, experience, skills by role and pay curve for the synthetic generator | `make so-survey` |
 
 ## Attribution

@@ -1,4 +1,4 @@
-.PHONY: setup lint format typecheck test test-all check taxonomy onet so-survey priors synthetic simulate
+.PHONY: setup lint format typecheck test test-all check taxonomy onet so-survey priors synthetic simulate resumes
 
 setup:            ## install all dependencies into .venv
 	uv sync
@@ -41,3 +41,6 @@ synthetic:        ## generate data/processed/synthetic/<scale>-seed<seed> (SCALE
 
 simulate:         ## simulate 30 days of feed visits and hiring on the generated dataset
 	uv run tm-simulate --scale $(SCALE) --seed $(SEED)
+
+resumes:          ## render resume text + gold labels for the generated candidates (same SCALE)
+	uv run tm-resumes --scale $(SCALE) --seed $(SEED)

@@ -18,6 +18,7 @@ import hashlib
 import json
 import time
 from collections.abc import Sequence
+from datetime import datetime
 from importlib.metadata import version
 from pathlib import Path
 
@@ -74,6 +75,24 @@ def read_table[M: BaseModel](path: Path, model: type[M]) -> list[M]:
     """Read a table back into validated domain objects (the round trip is the contract)."""
     rows = pq.read_table(path).to_pylist()
     return [model.model_validate(row) for row in rows]
+
+
+def load_world(out_dir: Path) -> World:
+    """Read a generated dataset back, including its config, as validated objects."""
+    manifest = json.loads((out_dir / "manifest.json").read_text())
+    cfg = manifest["config"]
+    world = World(
+        config=GenConfig(
+            seed=cfg["seed"],
+            n_companies=cfg["n_companies"],
+            n_jobs=cfg["n_jobs"],
+            n_candidates=cfg["n_candidates"],
+            as_of=datetime.fromisoformat(cfg["as_of"]),
+        )
+    )
+    for folder, name, model, attr in TABLES:
+        setattr(world, attr, read_table(out_dir / folder / f"{name}.parquet", model))
+    return world
 
 
 def write_world(world: World, out_dir: Path, *, inputs: dict[str, object]) -> dict[str, object]:

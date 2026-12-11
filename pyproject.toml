@@ -28,6 +28,7 @@ tm-build-taxonomy = "talentmatch.taxonomy.build:main"
 tm-download-so-survey = "talentmatch.sources.stackoverflow:main"
 tm-fit-priors = "talentmatch.datagen.priors:main"
 tm-generate = "talentmatch.datagen.io:main"
+tm-simulate = "talentmatch.datagen.simulator:main"
 
 [build-system]
 requires = ["hatchling"]

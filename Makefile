@@ -1,4 +1,4 @@
-.PHONY: setup lint format typecheck test test-all check taxonomy onet so-survey priors synthetic
+.PHONY: setup lint format typecheck test test-all check taxonomy onet so-survey priors synthetic simulate
 
 setup:            ## install all dependencies into .venv
 	uv sync
@@ -38,3 +38,6 @@ SCALE ?= small
 SEED ?= 42
 synthetic:        ## generate data/processed/synthetic/<scale>-seed<seed> (SCALE=tiny|small|laptop)
 	uv run tm-generate --scale $(SCALE) --seed $(SEED)
+
+simulate:         ## simulate 30 days of feed visits and hiring on the generated dataset
+	uv run tm-simulate --scale $(SCALE) --seed $(SEED)

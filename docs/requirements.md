@@ -442,7 +442,7 @@ talentmatch/
 |---|---|
 | 0 | Requirements (this document) ✅ |
 | 1 | Data sourcing: evaluate open datasets and taxonomies, decide the real vs synthetic split |
-| 2 | Schemas, skill taxonomy, synthetic data generator |
+| 2 | Schemas, skill taxonomy, synthetic data generator, behaviour simulator ✅ |
 | 3 | Parsing (fast + LLM) and parser evaluation |
 | 4 | Baselines and retrieval (BM25, embeddings, hybrid) with offline evaluation |
 | 5 | Feature store and LightGBM ranker, MLflow |
@@ -463,3 +463,4 @@ talentmatch/
 | 2026-12-10 | Free and open-source stack only. Local LLM through Ollama |
 | 2026-12-10 | Data strategy approved (see [data-sources.md](data-sources.md)). ESCO deferred |
 | 2026-12-11 | Synthetic generator: survey-fitted priors + explicit assumptions, latent ground truth, per-entity seeds ([ADR 0002](adr/0002-synthetic-data-generator.md)) |
+| 2026-12-11 | Behaviour simulator: hash-bucketed policy arms (80% heuristic, 10% random, 10% popularity), 1/rank position bias, time-ordered recruiter funnel with capacity ([ADR 0003](adr/0003-behaviour-simulator.md)) |

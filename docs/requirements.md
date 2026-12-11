@@ -462,3 +462,4 @@ talentmatch/
 | 2026-12-10 | Domain: India, tech jobs |
 | 2026-12-10 | Free and open-source stack only. Local LLM through Ollama |
 | 2026-12-10 | Data strategy approved (see [data-sources.md](data-sources.md)). ESCO deferred |
+| 2026-12-11 | Synthetic generator: survey-fitted priors + explicit assumptions, latent ground truth, per-entity seeds ([ADR 0002](adr/0002-synthetic-data-generator.md)) |

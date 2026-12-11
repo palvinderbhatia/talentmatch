@@ -5,6 +5,9 @@ description = "Two-sided job and candidate recommendation system for the Indian 
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "faker>=30",
+    "numpy>=2.1",
+    "pyarrow>=18",
     "pydantic[email]>=2.9",
     "pyyaml>=6.0",
     "rapidfuzz>=3.10",
@@ -22,6 +25,9 @@ dev = [
 [project.scripts]
 tm-download-onet = "talentmatch.sources.onet:main"
 tm-build-taxonomy = "talentmatch.taxonomy.build:main"
+tm-download-so-survey = "talentmatch.sources.stackoverflow:main"
+tm-fit-priors = "talentmatch.datagen.priors:main"
+tm-generate = "talentmatch.datagen.io:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -45,6 +51,10 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = "tests.*"

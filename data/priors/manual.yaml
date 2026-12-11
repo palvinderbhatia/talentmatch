@@ -1,0 +1,205 @@
+# Hand-set market assumptions for the synthetic generator.
+#
+# These cover what the Stack Overflow survey does not measure, or measures with a bias
+# for the Indian job market (it over-represents remote workers and full-stack developers,
+# and under-represents QA, analysts and IT-services employees).
+# Every number here is an ASSUMPTION. Change it here, then rerun `make priors`.
+# Fitted values and these assumptions are merged into market_priors.json.
+version: "1.0.0"
+
+# Final role mix = (1 - blend) * survey share + blend * market_mix.
+role_mix_blend: 0.5
+market_role_mix:
+  backend: 0.17
+  fullstack: 0.14
+  frontend: 0.09
+  mobile: 0.06
+  qa_sdet: 0.11
+  data_analyst: 0.08
+  data_engineer: 0.07
+  data_scientist: 0.04
+  ml_engineer: 0.05
+  devops_sre: 0.07
+  cloud_platform: 0.04
+  security: 0.03
+  product_manager: 0.05
+
+# Candidate seniority mix. The survey skews experienced (a third of India respondents
+# have 10+ years) and skips students, while a job platform's candidate pool is younger.
+# Years within each band still follow the survey's experience distribution.
+candidate_seniority: {fresher: 0.15, junior: 0.28, mid: 0.27, senior: 0.19, lead: 0.11}
+
+# How sharply skill sampling favours a role's most typical skills: weight =
+# (P(skill | role) · min(lift, 3)^alpha)^beta. Jobs are sharper than candidates:
+# postings list core skills, while people pick up a wider mix.
+skill_sampling:
+  job: {alpha: 1.0, beta: 3.0}
+  candidate: {alpha: 0.5, beta: 2.0}
+
+# Shrinkage strength for per-role skill frequencies: a role with n respondents keeps
+# n / (n + k) of its own frequencies and takes the rest from the India-wide average.
+skill_shrinkage_k: 25
+# Shrinkage for per-role pay offsets on the log scale.
+ctc_shrinkage_k: 15
+# Pay outside this range (LPA) is treated as a data-entry error and dropped before fitting.
+ctc_valid_range_lpa: [1.5, 150.0]
+# Market floor for a full-time offer, in LPA.
+min_ctc_lpa: 2.4
+
+# Skills that the survey doesn't ask about but every recruiter screens for.
+# Value = P(a candidate in this role has the skill). They are merged with survey
+# frequencies by taking the larger of the two.
+anchor_skills:
+  backend: {dsa: 0.55, rest_api: 0.7, microservices: 0.5, system_design: 0.35, git: 0.6, spring_boot: 0.35, docker: 0.45, kafka: 0.25, sql: 0.6, junit: 0.3, linux: 0.4, redis: 0.3}
+  fullstack: {rest_api: 0.7, javascript: 0.8, html: 0.75, css: 0.75, react: 0.6, nodejs: 0.55, git: 0.6, sql: 0.5, dsa: 0.4, mongodb: 0.35}
+  frontend: {javascript: 0.9, html: 0.85, css: 0.85, react: 0.65, typescript: 0.55, redux: 0.35, angular: 0.3, git: 0.6, jest: 0.25, webpack: 0.2}
+  mobile: {android: 0.55, ios: 0.35, kotlin: 0.45, swift: 0.3, flutter: 0.3, react_native: 0.25, java: 0.4, git: 0.55, rest_api: 0.5, firebase: 0.4}
+  qa_sdet: {manual_testing: 0.6, selenium: 0.6, api_testing: 0.55, postman: 0.55, testng: 0.35, rest_assured: 0.3, java: 0.5, sql: 0.45, jira: 0.6, jmeter: 0.25, cucumber: 0.3, appium: 0.2, agile: 0.4}
+  data_analyst: {sql: 0.9, excel: 0.85, power_bi: 0.5, tableau: 0.4, python: 0.55, pandas: 0.4, statistics: 0.45}
+  data_engineer: {sql: 0.9, python: 0.8, apache_spark: 0.6, airflow: 0.45, etl: 0.6, data_modeling: 0.4, kafka: 0.3, hive: 0.25, hadoop: 0.25, dbt: 0.2, aws: 0.5, databricks: 0.3}
+  data_scientist: {python: 0.9, machine_learning: 0.85, statistics: 0.7, pandas: 0.75, numpy: 0.65, scikit_learn: 0.65, sql: 0.65, deep_learning: 0.4, nlp: 0.3, jupyter: 0.5}
+  ml_engineer: {python: 0.95, machine_learning: 0.85, deep_learning: 0.65, pytorch: 0.55, tensorflow: 0.35, mlops: 0.4, llm: 0.45, nlp: 0.4, docker: 0.5, mlflow: 0.25, rag: 0.3}
+  devops_sre: {linux: 0.85, docker: 0.8, kubernetes: 0.7, jenkins: 0.5, terraform: 0.5, aws: 0.65, bash: 0.65, ansible: 0.35, prometheus: 0.35, grafana: 0.4, git: 0.7, github_actions: 0.35}
+  cloud_platform: {aws: 0.7, azure: 0.4, gcp: 0.3, linux: 0.7, terraform: 0.5, kubernetes: 0.5, docker: 0.55, bash: 0.5, iam: 0.4}
+  security: {penetration_testing: 0.5, owasp: 0.5, burp_suite: 0.45, siem: 0.35, iam: 0.4, linux: 0.6, python: 0.45, splunk: 0.25}
+  product_manager: {product_management: 0.9, agile: 0.75, jira: 0.7, sql: 0.45, figma: 0.35, excel: 0.5}
+
+# Groups for hierarchical shrinkage of skill frequencies: a thin role borrows from
+# similar roles before it borrows from everyone.
+role_groups:
+  web: [backend, fullstack, frontend, mobile]
+  data: [data_analyst, data_engineer, data_scientist, ml_engineer]
+  infra: [devops_sre, cloud_platform, security]
+  quality: [qa_sdet]
+  product: [product_manager]
+
+# Survey role labels -> our role families. Unlisted labels (students, architects,
+# managers, embedded, ...) are left out of role-specific statistics but still count
+# toward India-wide skill and pay statistics.
+survey_roles:
+  "Developer, back-end": backend
+  "Developer, full-stack": fullstack
+  "Developer, front-end": frontend
+  "Developer, mobile": mobile
+  "Developer, QA or test": qa_sdet
+  "Data or business analyst": data_analyst
+  "Data engineer": data_engineer
+  "Data scientist": data_scientist
+  "AI/ML engineer": ml_engineer
+  "Developer, AI apps or physical AI": ml_engineer
+  "Applied scientist": ml_engineer
+  "DevOps engineer or professional": devops_sre
+  "Site reliability engineer": devops_sre
+  "Platform engineer": devops_sre
+  "Cloud infrastructure engineer": cloud_platform
+  "System administrator": cloud_platform
+  "Cybersecurity or InfoSec professional": security
+  "Product manager": product_manager
+
+# Survey technology names the taxonomy can't match exactly. Value = taxonomy ids.
+survey_tech_overrides:
+  "HTML/CSS": [html, css]
+  "Bash/Shell (all shells)": [bash]
+  "Docker / Docker Compose": [docker]
+  "Postman / Newman": [postman]
+  "SonarQube / SonarCloud": [sonarqube]
+  "Databricks SQL": [databricks]
+  "Jupyter Notebook/JupyterLab": [jupyter]
+  "Preact": [react]
+  "VBA": []  # the taxonomy maps VBA to Excel; too loose for skill statistics
+
+survey_education:
+  "Bachelor's degree (B.A., B.S., B.Eng., etc.)": bachelors
+  "Master's degree (M.A., M.S., M.Eng., MBA, etc.)": masters
+  "Professional degree (JD, MD, Ph.D, Ed.D, etc.)": phd
+  "Associate degree (A.A., A.S., etc.)": diploma
+  "Some college/university study without earning a degree": diploma
+
+survey_org_size:
+  "Less than 20 employees": "1-50"
+  "20 to 99 employees": "51-200"
+  "100 to 499 employees": "201-1000"
+  "500 to 999 employees": "201-1000"
+  "1,000 to 4,999 employees": "1001-5000"
+  "5,000 to 9,999 employees": "5001+"
+  "10,000 or more employees": "5001+"
+
+# Work mode of JOBS. The survey describes where respondents work today and leans remote,
+# so job postings use the market mix.
+job_work_mode: {onsite: 0.35, hybrid: 0.5, remote: 0.15}
+# Share of candidates who will consider remote roles.
+candidate_open_to_remote: 0.55
+
+city_weights:
+  bengaluru: 0.27
+  hyderabad: 0.14
+  pune: 0.12
+  chennai: 0.1
+  gurugram: 0.08
+  noida: 0.07
+  delhi: 0.03
+  mumbai: 0.08
+  kolkata: 0.03
+  ahmedabad: 0.02
+  kochi: 0.015
+  jaipur: 0.01
+  indore: 0.01
+  chandigarh: 0.01
+  coimbatore: 0.015
+
+# Company types: share of companies, size mix, industry mix, and how they pay and attract.
+# pay_multiplier scales the fitted pay curve; brand is latent attractiveness (z-score).
+company_types:
+  service:
+    share: 0.25
+    size: {"1-50": 0.05, "51-200": 0.1, "201-1000": 0.25, "1001-5000": 0.25, "5001+": 0.35}
+    industry: {it_services: 0.8, bfsi: 0.1, telecom: 0.1}
+    pay_multiplier: 0.75
+    brand: -0.4
+    jobs_per_company: 14
+  product:
+    share: 0.2
+    size: {"1-50": 0.1, "51-200": 0.3, "201-1000": 0.35, "1001-5000": 0.2, "5001+": 0.05}
+    industry: {saas: 0.3, software: 0.3, fintech: 0.15, ecommerce: 0.15, media: 0.1}
+    pay_multiplier: 1.25
+    brand: 0.4
+    jobs_per_company: 8
+  startup:
+    share: 0.35
+    size: {"1-50": 0.55, "51-200": 0.35, "201-1000": 0.1}
+    industry: {fintech: 0.2, edtech: 0.12, healthtech: 0.12, ecommerce: 0.15, saas: 0.2, logistics: 0.08, gaming: 0.08, media: 0.05}
+    pay_multiplier: 1.05
+    brand: 0.0
+    jobs_per_company: 4
+  gcc:
+    share: 0.12
+    size: {"201-1000": 0.25, "1001-5000": 0.45, "5001+": 0.3}
+    industry: {bfsi: 0.35, software: 0.25, ecommerce: 0.15, telecom: 0.1, healthtech: 0.15}
+    pay_multiplier: 1.3
+    brand: 0.5
+    jobs_per_company: 10
+  mnc:
+    share: 0.08
+    size: {"1001-5000": 0.3, "5001+": 0.7}
+    industry: {software: 0.4, bfsi: 0.2, telecom: 0.2, it_services: 0.2}
+    pay_multiplier: 1.1
+    brand: 0.3
+    jobs_per_company: 12
+
+# Notice period by seniority (days -> probability). Indian norms: services 60-90 days.
+notice_period:
+  fresher: {0: 0.6, 15: 0.2, 30: 0.2}
+  junior: {0: 0.15, 15: 0.15, 30: 0.4, 60: 0.2, 90: 0.1}
+  mid: {0: 0.1, 15: 0.1, 30: 0.3, 60: 0.3, 90: 0.2}
+  senior: {0: 0.08, 15: 0.07, 30: 0.25, 60: 0.3, 90: 0.3}
+  lead: {0: 0.05, 15: 0.05, 30: 0.2, 60: 0.3, 90: 0.4}
+
+# Job seniority mix (demand side).
+job_seniority: {fresher: 0.12, junior: 0.25, mid: 0.33, senior: 0.22, lead: 0.08}
+
+# Expected hike over current pay when switching jobs: lognormal(mean of log, sd of log).
+switch_hike_log_mean: 0.3   # about +35% median
+switch_hike_log_sd: 0.12
+
+# Fields of study.
+education_fields: {computer science: 0.5, information technology: 0.2, electronics and communication: 0.15, electrical engineering: 0.05, mathematics: 0.05, statistics: 0.05}

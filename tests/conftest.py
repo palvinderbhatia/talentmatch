@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+from talentmatch.datagen.priors import MarketPriors
 from talentmatch.paths import SEED_SKILLS_PATH, SKILLS_PATH
 from talentmatch.taxonomy import SkillMatcher, Taxonomy
 
@@ -24,6 +25,11 @@ def taxonomy() -> Taxonomy:
 @pytest.fixture(scope="session")
 def matcher(taxonomy: Taxonomy) -> SkillMatcher:
     return SkillMatcher(taxonomy)
+
+
+@pytest.fixture(scope="session")
+def market_priors() -> MarketPriors:
+    return MarketPriors.load()
 
 
 @pytest.fixture

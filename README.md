@@ -12,6 +12,8 @@ A two-sided job ↔ candidate recommendation system for the Indian tech job mark
 make setup        # uv sync (Python 3.12)
 make check        # ruff + mypy --strict + pytest
 make taxonomy     # download O*NET 31.0 and rebuild data/taxonomy/skills.json
+make priors       # download the Stack Overflow survey and refit data/priors/market_priors.json
+make synthetic    # generate data/processed/synthetic/small-seed42 (SCALE=tiny|small|laptop)
 ```
 
 ```python
@@ -29,9 +31,12 @@ m.lookup("Kubernates")  # SkillMatch(skill_id='kubernetes', method='fuzzy', scor
 |---|---|
 | `src/talentmatch/schemas/` | Domain contracts: candidate, job, company, application, interaction event |
 | `src/talentmatch/taxonomy/` | Skill taxonomy model, tokenizer, matcher, seed + O*NET build |
-| `src/talentmatch/sources/` | Third-party data downloaders (O*NET) |
+| `src/talentmatch/sources/` | Third-party data downloaders (O*NET, Stack Overflow survey) |
+| `src/talentmatch/datagen/` | Market priors, latent ground truth, synthetic generator, true utilities |
 | `data/taxonomy/` | `seed_skills.yaml` (curated, the source of truth) and `skills.json` (built) |
+| `data/priors/` | `manual.yaml` (market assumptions) and `market_priors.json` (fitted, committed) |
 | `data/raw/` | Downloaded data (git-ignored) |
+| `data/processed/synthetic/` | Generated datasets: `public/`, `pii/`, `oracle/` (git-ignored) |
 
 ## Status
 
@@ -39,6 +44,7 @@ m.lookup("Kubernates")  # SkillMatch(skill_id='kubernetes', method='fuzzy', scor
 |---|---|
 | 0. Requirements | ✅ |
 | 1. Data-source strategy | ✅ |
-| 2. Schemas, taxonomy, synthetic generator | 🚧 schemas + taxonomy done, generator next |
+| 2. Schemas, taxonomy, synthetic generator | 🚧 schemas, taxonomy and entity generator done; behaviour simulator next |
 
-Includes information from the O*NET 31.0 Database (USDOL/ETA), CC BY 4.0. See [data/SOURCES.md](data/SOURCES.md).
+Includes information from the O*NET 31.0 Database (USDOL/ETA), CC BY 4.0, and the Stack Overflow
+Developer Survey 2026 (Stack Exchange Inc.), ODbL 1.0. See [data/SOURCES.md](data/SOURCES.md).

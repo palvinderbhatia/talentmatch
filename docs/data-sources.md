@@ -100,4 +100,4 @@ This lets us measure ranking quality against the **true** utilities (an oracle N
 |---|---|
 | 2026-12-10 | Strategy approved: real distributions, synthetic entities, simulated behaviour |
 | 2026-12-10 | ESCO deferred. Taxonomy = O*NET Technology Skills + hand-curated India aliases |
-| open | Stack Overflow survey year. Proposal: the latest available, with the India subset |
+| 2026-12-11 | Stack Overflow survey 2026, India subset (1,309 respondents). Fitted priors committed under ODbL; see [ADR 0002](adr/0002-synthetic-data-generator.md) |
